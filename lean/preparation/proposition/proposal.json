@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N\\ge 3$ be an integer and let $T$ be an undirected simple tree with $N$ vertices.",
+      "id": "tree-and-size",
+      "lean_fragment": "∀ (n : ℕ) (g : SimpleGraph (Fin n)) [DecidableRel g.Adj],\n    3 ≤ n → g.IsTree",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose a root $r$ at the central vertex or at either endpoint of the central edge, according to the type of center. Equivalently, $r$ is a middle vertex of a longest path.",
+      "id": "central-root",
+      "lean_fragment": "∃ a b : Fin n,\n    (∀ u v : Fin n, g.dist u v ≤ g.dist a b) ∧\n    g.dist a r + g.dist r b = g.dist a b ∧\n    g.dist a r ≤ g.dist r b + 1 ∧\n    g.dist r b ≤ g.dist a r + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The level of a vertex $v$ is its graph distance $d_T(r,v)$ from the root. Number the vertices bijectively with $1,\\ldots,N$, starting with label $N$ at the root and assigning decreasing labels level by level from the root outward. Within each level, assign the labels consecutively in the chosen left-to-right order.",
+      "id": "reverse-level-order",
+      "lean_fragment": "∀ (r : Fin n) (l : Fin n ≃ Fin n),\n      LeskovjanovaMistaTreeLabeling.IsCentralRoot g r →\n      @StrictAnti (Fin n) (Fin n) (Preorder.lift (g.dist r)) inferInstance l",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the zero-one adjacency matrix of a tree labeled in reverse level order under the assumptions below, so that $A_{ji}=1$ precisely when the vertices labeled $j$ and $i$ are adjacent.",
+      "id": "adjacency-entry",
+      "lean_fragment": "g.adjMatrix ℕ (l.symm j) (l.symm i) ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $i=1,\\ldots,N-1$, the column tail $A_{i+1:N,i}=(A_{ji})_{j=i+1}^{N}$",
+      "id": "nonfinal-column-range",
+      "lean_fragment": "∀ i : Fin n, i.val + 1 < n →\n        ∃! j : Fin n, i < j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "contains exactly one nonzero entry.",
+      "id": "exactly-one-nonzero",
+      "lean_fragment": "∃! j : Fin n, i < j ∧ g.adjMatrix ℕ (l.symm j) (l.symm i) ≠ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-01513390d40ff1daa15977ec89c0e4e3da4a1478",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses, for every allowed labeling of an undirected simple tree of order at least three with central root, exactly one nonzero entry in each nonfinal column tail.",
+      "credit": "Olga Leskovjanová and Ladislav Mišta, Jr. pose the conjecture in §4.1.3. Their §4.3.1–4.3.2 parent-edge construction implies its graph conclusion. The fixed TrureTuring result provides the formal proof reference.",
+      "motivation": "The reverse level order supplies the tree adjacency sparsity that the paper uses in its construction of minimal multipartite-entanglement criteria.",
+      "statement": "Let $A$ be the zero-one adjacency matrix of a tree labeled in reverse level order under the assumptions below, so that $A_{ji}=1$ precisely when the vertices labeled $j$ and $i$ are adjacent. Show that for every $i=1,\\ldots,N-1$, the column tail $A_{i+1:N,i}=(A_{ji})_{j=i+1}^{N}$ contains exactly one nonzero entry.",
+      "title": "Leskovjanová–Mišta conjecture on reverse level order labeling of trees"
+    },
+    "zh": {
+      "contribution": "冻结命题刻画顶点数至少为三、以中心为根的无向简单树。对每个满足逆层序条件的双射标号，每个非末列在对角线下方恰有一个非零元素。",
+      "credit": "Olga Leskovjanová 与 Ladislav Mišta, Jr. 在第 4.1.3 节提出猜想。第 4.3.1–4.3.2 节的父边构造直接蕴含该图论结论。形式化解答引用固定版本的 TrureTuring 声明。",
+      "motivation": "逆层序标号给出树的邻接矩阵稀疏性，论文用这一性质构造真正多体纠缠的极简判据。",
+      "statement": "按下列假设给树作逆层序标号，令 $A$ 为所得的零一邻接矩阵。当且仅当标号为 $j$ 与 $i$ 的顶点相邻时，$A_{ji}=1$。证明对每个 $i=1,\\ldots,N-1$，第 $i$ 列的列尾 $A_{i+1:N,i}=(A_{ji})_{j=i+1}^{N}$ 恰有一个非零元素。",
+      "title": "Leskovjanová–Mišta 树的逆层序标号猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-233845-999C-LeskovjanovaMistaReverseLevelOrderTreeLabeling",
+  "review_scope": {
+    "boundary_cases": "The middle of a longest path is one vertex or the endpoints of one edge. Vertices on a common level may be arranged in the chosen order. The last column has an empty strict lower tail.",
+    "correspondence": {
+      "conclusion": "Each nonfinal column has exactly one nonzero entry at a row with larger label. Lean uses an existence-and-uniqueness quantifier over those row labels.",
+      "correspondence": "Writing the paper label as the Fin value plus one identifies the label ranges. The inverse bijection gives the vertices for row j and column i, and the natural-valued adjacency entry is nonzero exactly on an edge.",
+      "definitions": "Tree means finite, simple, connected and acyclic. Level is distance from a central root. The labeling is bijective and reverses strict level order. The matrix is zero-one with the displayed row and column order.",
+      "hypotheses": "The assumptions comprise N ≥ 3, the simple tree, its midpoint root and a reverse level order labeling. The finite adjacency decision instance implements the matrix and the column premise excludes the final label.",
+      "reviewer": "site-review-DhzA98kzxToBwBocRtsFoy23aSCt8V_liVGVPO01uIc",
+      "scope": "The registered result is the combinatorial column-tail statement. The source’s Appendix B uses its sparsity in the positive-definite witness and Cholesky construction.",
+      "source_statement": "ArXiv:2401.04376v3, §4.1.3, pp. 7–8, defines the construction and makes the nonfinal column-tail claim. Section 4.1, p. 5, fixes the family of trees and adjacency entries."
+    },
+    "dependencies": "The target imports only the relevant Mathlib graph modules. The mathematical source uses §§4.1 and 4.1.3 for definitions and §§4.3.1–4.3.2 to imply the result. The formal proof reference is separately pinned.",
+    "domains": "The natural order n is at least three. Vertices and labels both use Fin n, with the lift of root distance used on vertices and the usual order used on labels.",
+    "nonvacuity": "A path with three vertices rooted at its center has its two leaves labeled one and two and its root labeled three. Both nonfinal columns therefore have an actual tail and a nonzero root row.",
+    "preparer": "site-publication-01513390d40ff1daa15977ec89c0e4e3da4a1478",
+    "reviewer": "site-review-DhzA98kzxToBwBocRtsFoy23aSCt8V_liVGVPO01uIc",
+    "source_sha256": "63756ff661da719db319a65da839f5f59d0217bceb4ec4093883389ed5d4ba1d",
+    "target_digest": "241dd6221768fed5315d89eba1357d134915759379df66534ef58e34eeaae085"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Olga Leskovjanová",
+      "Ladislav Mišta, Jr."
+    ],
+    "locator": "arXiv:2401.04376v3, §4.1.3, p. 8, paragraph beginning “We checked by a direct calculation”. The labeling is defined on pp. 7–8 and the column range is stated immediately after the conjecture. The parent-edge construction is in §4.3.1–4.3.2, p. 10.",
+    "path": "README.md",
+    "prior_credit": "Leskovjanová and Mišta state the conjecture in §4.1.3 and report checks through N = 10. Their §4.3.2 gives each nonroot vertex a unique parent with a greater label in their ordering. These N − 1 parent edges are distinct by their smaller labels and exhaust the N − 1 tree edges counted in §4.3.1, giving one nonzero entry in each nonfinal column tail.",
+    "revision": "01513390d40ff1daa15977ec89c0e4e3da4a1478",
+    "sha256": "63756ff661da719db319a65da839f5f59d0217bceb4ec4093883389ed5d4ba1d"
+  },
+  "source_digest": "63756ff661da719db319a65da839f5f59d0217bceb4ec4093883389ed5d4ba1d",
+  "sources": {
+    "README.md": {
+      "sha256": "63756ff661da719db319a65da839f5f59d0217bceb4ec4093883389ed5d4ba1d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.AdjMatrix\n\n/-- The root is a middle vertex on a longest path. -/\ndef LeskovjanovaMistaTreeLabeling.IsCentralRoot {n : ℕ}\n    (g : SimpleGraph (Fin n)) (r : Fin n) : Prop :=\n  ∃ a b : Fin n,\n    (∀ u v : Fin n, g.dist u v ≤ g.dist a b) ∧\n    g.dist a r + g.dist r b = g.dist a b ∧\n    g.dist a r ≤ g.dist r b + 1 ∧\n    g.dist r b ≤ g.dist a r + 1\n\n/-- Nonfinal columns of a reverse-level-order tree adjacency matrix have one\nnonzero entry below the diagonal. Labels are represented in zero-based form. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (g : SimpleGraph (Fin n)) [DecidableRel g.Adj],\n    3 ≤ n → g.IsTree → ∀ (r : Fin n) (l : Fin n ≃ Fin n),\n      LeskovjanovaMistaTreeLabeling.IsCentralRoot g r →\n      @StrictAnti (Fin n) (Fin n) (Preorder.lift (g.dist r)) inferInstance l →\n      ∀ i : Fin n, i.val + 1 < n →\n        ∃! j : Fin n, i < j ∧ g.adjMatrix ℕ (l.symm j) (l.symm i) ≠ 0\n",
+    "state": "preparing",
+    "target_digest": "241dd6221768fed5315d89eba1357d134915759379df66534ef58e34eeaae085"
+  },
+  "target_id": "proposition"
+}
