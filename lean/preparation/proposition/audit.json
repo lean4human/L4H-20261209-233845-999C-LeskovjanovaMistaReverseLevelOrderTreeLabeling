@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The three-vertex path is admitted. Graphs of smaller order or graphs containing cycles lie outside the stated hypotheses.",
+      "clause": "tree-and-size",
+      "conclusion": "The size and tree premises restrict the universal column count to the family of trees specified in the manuscript.",
+      "definitions": "SimpleGraph gives undirected loopless adjacency on Fin n. IsTree adds connectedness and absence of cycles.",
+      "dependencies": "The acyclicity import provides the tree structure and the adjacency-matrix import supplies the ordinary natural-valued adjacency matrix.",
+      "hypotheses": "The premise 3 ≤ n is the paper’s explicit lower bound. Decidable adjacency supplies the instance for the zero-one matrix on a finite vertex set.",
+      "nonvacuity": "For every n of at least three, a path on n vertices has the required size and tree property and can be reverse-level labeled.",
+      "quantifiers": "The proposition ranges over every order n of at least three and every simple tree on Fin n, as in §4.1.",
+      "scope_and_credit": "The undirected simple tree model and N ≥ 3 restriction come from the authors in §4.1, p. 5, of the fixed version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An even diameter has a unique middle vertex. An odd diameter permits either of the two adjacent middle vertices.",
+      "clause": "central-root",
+      "conclusion": "Every allowed root must satisfy the same column count. Each endpoint of a central edge can be chosen independently for the labeling.",
+      "definitions": "On a connected tree, maximum endpoint distance means a longest path. Distance additivity places r on that path and the two bounds make it a midpoint.",
+      "dependencies": "Uses the natural graph distance and g.IsTree, under which the unique simple path realizes the distance and metric betweenness is path membership.",
+      "hypotheses": "Tree connectedness and unique paths give the distance characterization used by IsCentralRoot. The occurrence of the condition on r is a premise.",
+      "nonvacuity": "Each finite tree of the stated size has a longest path and at least one middle vertex. Paths on three and four vertices illustrate the two cases.",
+      "quantifiers": "The target is universal in r subject to the center premise, whose witnesses a and b may be any pair realizing the tree diameter.",
+      "scope_and_credit": "The midpoint formulation restates the paper’s central-vertex or central-edge root in §4.1.3, p. 7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal levels receive distinct labels by bijectivity. They are tied in the lifted preorder, so the strict comparison imposes no extra ordering between them.",
+      "clause": "reverse-level-order",
+      "conclusion": "The label blocks are consecutive by strict comparisons between levels. The chosen order inside a level is represented by the corresponding unconstrained tie order.",
+      "definitions": "The lifted preorder compares levels by g.dist r. The codomain uses the ordinary Fin n order and assigns decreasing labels to increasing levels.",
+      "dependencies": "Preorder.lift is applied on vertices through g.dist r. The inferred codomain order is on labels and does not depend on the tree metric.",
+      "hypotheses": "Since the tree is connected, the root is the unique vertex at distance zero. Bijectivity and strict level reversal place the largest label at the root.",
+      "nonvacuity": "A finite level partition can be ordered by distance and its ties broken by the chosen left-to-right order, producing a bijection satisfying StrictAnti.",
+      "quantifiers": "The target is universal in bijections l. StrictAnti compares all vertex pairs at strictly different distances from the chosen root.",
+      "scope_and_credit": "Root-outward decreasing labeling and the chosen order within each horizontal layer follow §4.1.3, pp. 7–8, of the fixed paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The tree matrix is symmetric and has a zero diagonal. The target keeps the stated row-column order and explicitly requires i < j.",
+      "clause": "adjacency-entry",
+      "conclusion": "The Lean predicate requests a nonzero entry at row j and column i. On this matrix that means the displayed value is one.",
+      "definitions": "The matrix valued in natural numbers is one at adjacent ordered vertex pairs and zero otherwise. Its nonzero predicate therefore expresses adjacency.",
+      "dependencies": "Mathlib.Combinatorics.SimpleGraph.AdjMatrix supplies g.adjMatrix and its zero-one behavior over the natural numbers.",
+      "hypotheses": "A SimpleGraph and its decidable adjacency instance determine this matrix. The labeling bijection is needed to transport both indices.",
+      "nonvacuity": "There are adjacent vertex pairs in every connected tree of size at least three. The nonzero predicate thus has actual entries to count.",
+      "quantifiers": "For every eligible label pair, l.symm recovers the underlying row vertex j and column vertex i from their indices.",
+      "scope_and_credit": "The source specifies the ordinary zero-one adjacency matrix in §4.1, p. 5. Witness matrices appear as a downstream application.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The final paper column N has an empty tail. For column N − 1 there is exactly one eligible row label, namely N.",
+      "clause": "nonfinal-column-range",
+      "conclusion": "The target counts precisely the possible entries indexed by j in the column vector whose last row is N in the manuscript notation.",
+      "definitions": "Adding one to each Fin value recovers the paper labels. The bound on i becomes paper columns 1 through N − 1 and i < j selects the rows starting at i + 1.",
+      "dependencies": "Fin gives the finite label bounds and its standard order. The explicit one-based translation checks the strict row inequality and final endpoint.",
+      "hypotheses": "Both indices lie in Fin n. The nonfinal-column premise restricts the column and the row inequality selects the strict lower tail.",
+      "nonvacuity": "When n is at least three the first and penultimate columns exist and each of their row ranges is nonempty.",
+      "quantifiers": "The target ranges over every column i with i.val + 1 < n, and tests rows with larger labels within the same finite index set.",
+      "scope_and_credit": "The range is stated at §4.1.3, p. 8, and the strict lower column-vector convention is established in §4.1, Eq. (23), pp. 6–7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero count or multiple qualifying rows would each violate the conclusion. The final column is explicitly excluded from the count.",
+      "clause": "exactly-one-nonzero",
+      "conclusion": "The obligation is the positive statement that each specified column tail has one nonzero. The zero-one matrix makes that entry equal to one.",
+      "definitions": "The conjunction defines precisely membership among nonzero entries of the strict lower column tail. ExistsUnique expresses both existence and uniqueness.",
+      "dependencies": "The statement uses the fixed Mathlib graph and matrix definitions. Section 4.3 directly implies the count because the distinct ordered parent edges exhaust all N − 1 edges.",
+      "hypotheses": "The count follows in the scope of the tree, size, central-root, reverse-level-order, and nonfinal-column hypotheses already introduced.",
+      "nonvacuity": "A center-rooted three-vertex path has eligible columns for the two leaves and their respective tails each include the root row.",
+      "quantifiers": "For each eligible i, Lean requires exactly one j satisfying the conjunction of the row inequality and a nonzero entry.",
+      "scope_and_credit": "The authors state the conjecture and checks through N = 10 in §4.1.3. Their later parent-edge construction supports written-result credit, with a separate fixed formal reference.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "eb614d31c356e69e8031934be8f4aba5812418f4771c8e75f717d03ae49b5868",
+  "repository": "lean4human/L4H-20261209-233845-999C-LeskovjanovaMistaReverseLevelOrderTreeLabeling",
+  "reviewer_operation": "site-review-DhzA98kzxToBwBocRtsFoy23aSCt8V_liVGVPO01uIc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses account for the complete graph proposition in the frozen README. Sections 4.1 and 4.1.3 of arXiv:2401.04376v3 fix the simple tree and its size, the center-root convention, distances and reverse labeling, the zero-one adjacency entries, the exact range of nonfinal columns, and exactly one nonzero per strict lower tail. The Lean statement retains each of these conditions and counts the same rows after shifting labels by one. Sections 4.3.1 and 4.3.2 provide the edge and parent facts yielding the graph conclusion. The authors’ appendix applies this sparsity to a positive-definite witness construction.",
+  "source_digest": "63756ff661da719db319a65da839f5f59d0217bceb4ec4093883389ed5d4ba1d",
+  "target_id": "proposition"
+}
